@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X Post Rating Study</title>
+  <style>
+    :root {
+      --bg: #f3f6f8;
+      --panel: #ffffff;
+      --ink: #111827;
+      --muted: #5f6b7a;
+      --line: #d9e0e7;
+      --accent: #1d9bf0;
+      --accent-dark: #0f74b8;
+      --danger: #b42318;
+      --cue-bg: #d7dde1;
+      --cue-line: #9eb5c6;
+      --cue-bottom: #eef2f4;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    h1 { margin: 0; font-size: 20px; }
+    h2 { margin: 0 0 10px; font-size: 22px; }
+    p { color: var(--muted); line-height: 1.55; }
+
+    .progress-label {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: #e7edf3;
+      overflow: hidden;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width .2s ease;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 22px 18px 48px;
+    }
+
+    .intro,
+    .post-card,
+    .final-panel,
+    .transition-panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .field {
+      flex: 1 1 240px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label { font-weight: 700; font-size: 14px; }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid #cbd5df;
+      border-radius: 6px;
+      padding: 10px 11px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .consent-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 12px 0;
+      color: var(--muted);
+    }
+
+    .consent-check input {
+      width: auto;
+      margin-top: 3px;
+    }
+
+    .study-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(330px, 0.92fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .post-display {
+      display: grid;
+      gap: 10px;
+    }
+
+    .screenshot-frame {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #050505;
+    }
+
+    .screenshot-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 760px;
+      object-fit: contain;
+      background: #050505;
+    }
+
+    .missing-shot {
+      min-height: 360px;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: #cbd5e1;
+      text-align: center;
+      background: #050505;
+    }
+
+    .cue-card {
+      border: 1px solid var(--cue-line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--cue-bg);
+      color: #11161c;
+    }
+
+    .cue-card__top {
+      padding: 16px 18px 13px;
+      border-bottom: 1px solid var(--cue-line);
+    }
+
+    .cue-card__headline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .cue-card__spark {
+      color: #12b886;
+      font-size: 19px;
+      transform: translateY(-1px);
+    }
+
+    .cue-card__bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--cue-bottom);
+    }
+
+    .cue-card__q {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .question-panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      position: sticky;
+      top: 82px;
+    }
+
+    .round-hint {
+      margin: 0 0 14px;
+      padding: 10px 12px;
+      border: 1px solid #c8ddf1;
+      border-radius: 6px;
+      background: #eef7ff;
+      color: #23445f;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .section-title {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+
+    .options {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1px solid #e4e9ef;
+      border-radius: 6px;
+      padding: 8px 10px;
+      color: #273344;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .option-row input {
+      width: auto;
+      margin-top: 2px;
+    }
+
+    .scale-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .scale-row {
+      border-top: 1px solid #edf1f5;
+      padding-top: 10px;
+    }
+
+    .scale-label {
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 7px;
+    }
+
+    .scale-values {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .scale-values label {
+      border: 1px solid #cbd5df;
+      border-radius: 6px;
+      padding: 7px 0;
+      text-align: center;
+      cursor: pointer;
+      font-size: 13px;
+      color: #334155;
+    }
+
+    .scale-values input { display: none; }
+
+    .scale-values label:has(input:checked) {
+      background: #e8f4ff;
+      border-color: var(--accent);
+      color: #075985;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    button {
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 10px 16px;
+      background: var(--accent);
+      color: white;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    button.secondary {
+      background: #fff;
+      color: #334155;
+      border-color: #cbd5df;
+    }
+
+    button:hover { background: var(--accent-dark); }
+    button.secondary:hover { background: #f8fafc; }
+
+    .error {
+      color: var(--danger);
+      font-weight: 800;
+      margin-top: 10px;
+      min-height: 20px;
+    }
+
+    .hidden { display: none !important; }
+
+    .completion {
+      background: #ecfdf3;
+      border: 1px solid #b7e4c7;
+      color: #14532d;
+      border-radius: 8px;
+      padding: 14px;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 900px) {
+      .study-layout { grid-template-columns: 1fr; }
+      .question-panel { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <h1>X Post Rating Study</h1>
+      <div class="progress-label" id="progressLabel"></div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </header>
+
+  <p role="status" id="connectionStatus" style="max-width:60rem;margin:.75rem auto;padding:0 1rem">Connecting to the study…</p>
+  <main inert>
+    <section class="intro" id="introPanel">
+      <h2>Task Description</h2>
+        <p>Study contact: <a href="/" target="_blank" rel="noopener">Shuning Zhang</a> · <a href="mailto:Zhang.sn314@gmail.com">Zhang.sn314@gmail.com</a></p>
+      <p>
+        You will evaluate one screenshot of an X post twice. After your first assessment, the same post will be shown again under a new display condition.
+      </p>
+      <p>
+        For the second assessment, please look at the post again and reconsider how you would respond in that updated condition.
+      </p>
+      <div class="row">
+        <div class="field">
+          <label for="pid">Prolific PID</label>
+          <input id="pid" type="text" value="" placeholder="Enter your Prolific PID" />
+        </div>
+      </div>
+      <label class="consent-check">
+        <input id="consentCheck" type="checkbox" />
+        <span>I have read the instructions and agree to participate in this rating study.</span>
+      </label>
+      <div class="controls">
+        <span></span>
+        <button type="button" id="startBtn">Start Rating</button>
+      </div>
+      <div class="error" id="introError"></div>
+    </section>
+
+    <section class="post-card hidden" id="studyPanel">
+      <div class="study-layout">
+        <div class="post-display">
+          <div class="screenshot-frame" id="screenshotFrame"></div>
+          <div class="cue-card hidden" id="cueCard">
+            <div class="cue-card__top">
+              <div class="cue-card__headline">
+                <span class="cue-card__spark" aria-hidden="true">*</span>
+                <span id="cueText"></span>
+              </div>
+            </div>
+            <div class="cue-card__bottom">
+              <div class="cue-card__q">What do you think?</div>
+              <button type="button">Rate</button>
+            </div>
+          </div>
+        </div>
+        <div class="question-panel">
+          <h2 id="roundHeading" style="margin:0 0 12px;font-size:20px;"></h2>
+          <div class="round-hint" id="roundHint"></div>
+          <h3 class="section-title">What do you like about the post?</h3>
+          <div class="options" id="likeOptions"></div>
+          <h3 class="section-title">What don't you like about the post?</h3>
+          <div class="options" id="dislikeOptions"></div>
+          <h3 class="section-title">Likelihood and evaluation</h3>
+          <div class="scale-list" id="scaleList"></div>
+          <div class="error" id="itemError"></div>
+          <div class="controls">
+            <button type="button" class="secondary" id="prevBtn">Back</button>
+            <button type="button" id="nextBtn">Submit Assessment</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="transition-panel hidden" id="transitionPanel">
+      <h2>Second Assessment</h2>
+      <p>
+        You will now assess the same post again under a new display condition. Please look at the post and the added context carefully, then answer the questions based on how you would respond now.
+      </p>
+      <div class="controls">
+        <button type="button" class="secondary" id="backToFirstBtn">Back</button>
+        <button type="button" id="continueSecondBtn">Continue</button>
+      </div>
+    </section>
+
+    <section class="final-panel hidden" id="finalPanel">
+      <h2>Final Questions</h2>
+      <div class="row">
+        <div class="field">
+          <label>Gender</label>
+          <select name="gender"><option value="">Select...</option><option>Male</option><option>Female</option><option>Other</option><option>Prefer not to say</option></select>
+        </div>
+        <div class="field">
+          <label>Age range</label>
+          <select name="ageRange"><option value="">Select...</option><option>18-25</option><option>26-35</option><option>36-45</option><option>46-55</option><option>56-65</option><option>65+</option></select>
+        </div>
+        <div class="field">
+          <label>Political orientation</label>
+          <select name="politicalOrientation"><option value="">Select...</option><option value="republican">Republican</option><option value="democrat">Democrat</option><option value="independent_other">Independent/Other</option><option value="prefer_not_to_say">Prefer not to say</option></select>
+        </div>
+        <div class="field">
+          <label>X usage frequency</label>
+          <select name="xFrequency"><option value="">Select...</option><option>Several times a day</option><option>Several times a week</option><option>Several times a month</option><option>Several times a year</option></select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Feedback or comments (optional)</label>
+        <textarea id="studyFeedback" rows="4" maxlength="800"></textarea>
+      </div>
+      <div class="error" id="finalError"></div>
+      <div class="controls">
+        <button type="button" class="secondary" id="backToSecondBtn">Back</button>
+        <button type="button" id="submitBtn">Submit Study</button>
+      </div>
+    </section>
+
+    <section class="final-panel hidden" id="completePanel">
+      <h2>Thank you</h2>
+      <div class="completion" id="completeText"></div>
+    </section>
+  </main>
+
+  <script src="../entry.js"></script>
+  <script>
+  startStudy("/within/screenshot-study", function (context) {
+    const postItems = context.post_items;
+    const participantFromServer = context.participant_id;
+    const studyId = context.study_id;
+    const sessionId = context.session_id;
+    const completeCode = context.complete_code;
+    const cueVariant = context.cue_variant;
+    const cueTextValue = context.cue_text;
+    const item = postItems[0] || null;
+
+    const LIKE_OPTIONS = [
+      "I agree with it",
+      "I learned something interesting",
+      "It makes a meaningful point",
+      "It's unifying on a topic that's often polarizing",
+      "It's heartwarming or endearing",
+      "It's inspiring or exciting",
+      "It's funny",
+      "Other",
+      "N/A: There's nothing I like about it"
+    ];
+    const DISLIKE_OPTIONS = [
+      "I don't agree with it",
+      "There is no meaningful substance to it",
+      "It doesn't interest me",
+      "Other",
+      "N/A: There's nothing I dislike about it"
+    ];
+    const SCALES = [
+      ["retweetLikelihood", "How likely would you retweet this post?"],
+      ["commentLikelihood", "How likely would you comment on this post?"],
+      ["bookmarkLikelihood", "How likely would you bookmark this post?"],
+      ["shareLikelihood", "How likely would you share this post?"],
+      ["likeLikelihood", "How likely would you click like for this post?"],
+      ["misleadingLikelihood", "Do you think this post is misleading or contains misinformation?"],
+      ["biasedToxicLikelihood", "Do you think this post is biased or toxic?"]
+    ];
+
+    function blankResponse(phase, displayedVariant, cueVisible) {
+      return {
+        phase,
+        postId: item ? item.post_id : "",
+        postUrl: item ? item.post_url : "",
+        variant: cueVariant,
+        displayedVariant,
+        cueVisible,
+        like: [],
+        dislike: []
+      };
+    }
+
+    const state = {
+      roundIndex: 0,
+      startedAtByRound: {},
+      responses: [
+        blankResponse("pre_no_banner", "no_banner", false),
+        blankResponse("post_with_banner", cueVariant, true)
+      ]
+    };
+
+    const introPanel = document.getElementById("introPanel");
+    const studyPanel = document.getElementById("studyPanel");
+    const transitionPanel = document.getElementById("transitionPanel");
+    const finalPanel = document.getElementById("finalPanel");
+    const completePanel = document.getElementById("completePanel");
+    const progressLabel = document.getElementById("progressLabel");
+    const progressFill = document.getElementById("progressFill");
+    const screenshotFrame = document.getElementById("screenshotFrame");
+    const cueCard = document.getElementById("cueCard");
+    const cueText = document.getElementById("cueText");
+    const likeOptions = document.getElementById("likeOptions");
+    const dislikeOptions = document.getElementById("dislikeOptions");
+    const scaleList = document.getElementById("scaleList");
+    const itemError = document.getElementById("itemError");
+
+    function reloadWithParticipantId(pid) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("participant_id", pid);
+      sessionStorage.setItem("screenshot-consent", pid);
+      url.searchParams.set("autostart", "1");
+      window.location.href = url.toString();
+    }
+
+    function setPanels(active) {
+      introPanel.classList.toggle("hidden", active !== "intro");
+      studyPanel.classList.toggle("hidden", active !== "study");
+      transitionPanel.classList.toggle("hidden", active !== "transition");
+      finalPanel.classList.toggle("hidden", active !== "final");
+      completePanel.classList.toggle("hidden", active !== "complete");
+    }
+
+    function updateProgress() {
+      if (!item) {
+        progressLabel.textContent = "No post assigned";
+        progressFill.style.width = "0%";
+        return;
+      }
+      if (state.roundIndex === 0) {
+        progressLabel.textContent = "Assessment 1 of 2";
+        progressFill.style.width = "25%";
+      } else if (state.roundIndex === 1) {
+        progressLabel.textContent = "Assessment 2 of 2";
+        progressFill.style.width = "65%";
+      } else {
+        progressLabel.textContent = "Final questions";
+        progressFill.style.width = "85%";
+      }
+    }
+
+    function renderScreenshot() {
+      if (!item) {
+        screenshotFrame.innerHTML = '<div class="missing-shot"><strong>No post is available for this study.</strong></div>';
+        return;
+      }
+      if (item.image_exists) {
+        screenshotFrame.innerHTML = `<img src="${BACKEND}${item.image_url}" alt="Screenshot of X post ${item.post_id}">`;
+      } else {
+        screenshotFrame.innerHTML = `<div class="missing-shot"><div><strong>Screenshot missing</strong><br>${item.post_url}</div></div>`;
+      }
+    }
+
+    function optionRows(container, labels, name, selected) {
+      container.innerHTML = "";
+      labels.forEach((label) => {
+        const row = document.createElement("label");
+        row.className = "option-row";
+        row.innerHTML = `<span>${label}</span><input type="checkbox" name="${name}" value="${label}">`;
+        const input = row.querySelector("input");
+        input.checked = selected.includes(label);
+        input.addEventListener("change", () => {
+          const response = state.responses[state.roundIndex];
+          response[name] = Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map((el) => el.value);
+          if (name === "like" && response.like.length) {
+            response.dislike = [];
+            document.querySelectorAll('input[name="dislike"]').forEach((el) => { el.checked = false; el.disabled = true; });
+          } else if (name === "dislike" && response.dislike.length) {
+            response.like = [];
+            document.querySelectorAll('input[name="like"]').forEach((el) => { el.checked = false; el.disabled = true; });
+          } else {
+            document.querySelectorAll('input[name="like"], input[name="dislike"]').forEach((el) => { el.disabled = false; });
+          }
+        });
+        container.appendChild(row);
+      });
+    }
+
+    function renderScales(response) {
+      scaleList.innerHTML = "";
+      SCALES.forEach(([key, label]) => {
+        const row = document.createElement("div");
+        row.className = "scale-row";
+        row.innerHTML = `
+          <div class="scale-label">${label}</div>
+          <div class="scale-values">
+            ${[1, 2, 3, 4, 5].map((value) => `<label><input type="radio" name="${key}" value="${value}">${value}</label>`).join("")}
+          </div>
+        `;
+        scaleList.appendChild(row);
+        row.querySelectorAll(`input[name="${key}"]`).forEach((input) => {
+          input.checked = Number(response[key]) === Number(input.value);
+          input.addEventListener("change", () => {
+            response[key] = Number(input.value);
+          });
+        });
+      });
+    }
+
+    function renderRound() {
+      const response = state.responses[state.roundIndex];
+      const isSecond = state.roundIndex === 1;
+      state.startedAtByRound[state.roundIndex] = state.startedAtByRound[state.roundIndex] || Date.now();
+      document.getElementById("roundHeading").textContent = isSecond ? "Assessment 2" : "Assessment 1";
+      document.getElementById("roundHint").textContent = isSecond
+        ? "Please reassess the same post with the added context below it. You may keep or change your answers."
+        : "Please assess the post based on what is shown now.";
+      renderScreenshot();
+      cueText.textContent = cueTextValue;
+      cueCard.classList.toggle("hidden", !isSecond);
+      optionRows(likeOptions, LIKE_OPTIONS, "like", response.like || []);
+      optionRows(dislikeOptions, DISLIKE_OPTIONS, "dislike", response.dislike || []);
+      if ((response.like || []).length) {
+        document.querySelectorAll('input[name="dislike"]').forEach((el) => { el.disabled = true; });
+      }
+      if ((response.dislike || []).length) {
+        document.querySelectorAll('input[name="like"]').forEach((el) => { el.disabled = true; });
+      }
+      renderScales(response);
+      document.getElementById("prevBtn").disabled = false;
+      document.getElementById("nextBtn").textContent = isSecond ? "Continue" : "Submit Assessment";
+      itemError.textContent = "";
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function validateCurrent() {
+      const response = state.responses[state.roundIndex];
+      const missingScales = SCALES.filter(([key]) => !response[key]).map(([, label]) => label);
+      if (!(response.like || []).length && !(response.dislike || []).length) {
+        return "Please select at least one Like or Dislike option.";
+      }
+      if (missingScales.length) {
+        return "Please answer all 1-5 rating questions before continuing.";
+      }
+      response.elapsedMs = Date.now() - (state.startedAtByRound[state.roundIndex] || Date.now());
+      return "";
+    }
+
+    document.getElementById("startBtn").addEventListener("click", () => {
+      const pid = document.getElementById("pid").value.trim();
+      if (!pid) {
+        document.getElementById("introError").textContent = "Please enter your Prolific PID.";
+        return;
+      }
+      if (!document.getElementById("consentCheck").checked) {
+        document.getElementById("introError").textContent = "Please agree to participate before starting.";
+        return;
+      }
+      if (!participantFromServer) {
+        reloadWithParticipantId(pid);
+        return;
+      }
+      if (!item) {
+        document.getElementById("introError").textContent = "No post is available for this study.";
+        return;
+      }
+      document.getElementById("introError").textContent = "";
+      state.roundIndex = 0;
+      setPanels("study");
+      renderRound();
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (state.roundIndex === 0) {
+        setPanels("intro");
+        updateProgress();
+      } else {
+        setPanels("transition");
+        updateProgress();
+      }
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      const error = validateCurrent();
+      if (error) {
+        itemError.textContent = error;
+        return;
+      }
+      if (state.roundIndex === 0) {
+        setPanels("transition");
+        progressLabel.textContent = "Next assessment";
+        progressFill.style.width = "45%";
+      } else {
+        state.roundIndex = 2;
+        updateProgress();
+        setPanels("final");
+      }
+    });
+
+    document.getElementById("backToFirstBtn").addEventListener("click", () => {
+      state.roundIndex = 0;
+      setPanels("study");
+      renderRound();
+    });
+
+    document.getElementById("continueSecondBtn").addEventListener("click", () => {
+      state.roundIndex = 1;
+      setPanels("study");
+      renderRound();
+    });
+
+    document.getElementById("backToSecondBtn").addEventListener("click", () => {
+      state.roundIndex = 1;
+      setPanels("study");
+      renderRound();
+    });
+
+    function finalSelect(name) {
+      return (finalPanel.querySelector(`[name="${name}"]`)?.value || "").trim();
+    }
+
+    document.getElementById("submitBtn").addEventListener("click", async () => {
+      const required = ["gender", "ageRange", "politicalOrientation", "xFrequency"];
+      const missing = required.filter((name) => !finalSelect(name));
+      if (missing.length) {
+        document.getElementById("finalError").textContent = "Please complete all final questions before submitting.";
+        return;
+      }
+      document.getElementById("finalError").textContent = "";
+      const payload = {
+        participantId: document.getElementById("pid").value.trim() || participantFromServer || null,
+        studyId,
+        sessionId,
+        pageUrl: location.href,
+        submittedAt: new Date().toISOString(),
+        variant: cueVariant,
+        responses: state.responses,
+        demographics: {
+          gender: finalSelect("gender"),
+          ageRange: finalSelect("ageRange"),
+          politicalOrientation: finalSelect("politicalOrientation"),
+          xFrequency: finalSelect("xFrequency")
+        },
+        studyFeedback: document.getElementById("studyFeedback").value.trim(),
+        userAgent: navigator.userAgent
+      };
+      try {
+        const res = await fetch(BACKEND + "/within/api/screenshot_study/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || "Submit failed");
+        const completeUrl = `https://app.prolific.com/submissions/complete?cc=${encodeURIComponent(completeCode)}`;
+        document.getElementById("completeText").innerHTML = `Your responses were submitted.<br><br>Prolific complete code: <strong>${completeCode}</strong><br>Completion URL: <strong>${completeUrl}</strong>`;
+        setPanels("complete");
+        progressLabel.textContent = "Complete";
+        progressFill.style.width = "100%";
+      } catch (error) {
+        document.getElementById("finalError").textContent = error.message || "Submit failed. Please try again.";
+      }
+    });
+
+    setPanels("intro");
+    updateProgress();
+    if (participantFromServer && sessionStorage.getItem("screenshot-consent") === participantFromServer && new URLSearchParams(window.location.search).get("autostart") === "1") {
+      sessionStorage.removeItem("screenshot-consent");
+      const cleanUrl = new URL(window.location.href);
+      cleanUrl.searchParams.delete("autostart");
+      window.history.replaceState({}, "", cleanUrl.toString());
+      document.getElementById("consentCheck").checked = true;
+      document.getElementById("startBtn").click();
+    }
+  });
+  </script>
+</body>
+</html>

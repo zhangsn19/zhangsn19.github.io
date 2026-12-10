@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X Live Study</title>
+  <style>
+    :root {
+      --bg: #0b1320;
+      --panel: #101a2b;
+      --text: #e8eef9;
+      --muted: #9db0cc;
+      --accent: #52b6ff;
+      --btn: #1f7ac8;
+      --btn-hover: #1968ab;
+      --line: #22324c;
+      --input-bg: #0c1525;
+      --danger: #ff5c5c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(1200px 600px at 15% -5%, #1d3557 0%, var(--bg) 50%), var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .card {
+      width: min(900px, 96vw);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0)), var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+    }
+    h1 { margin: 0 0 10px; font-size: 28px; }
+    h2 { margin: 0 0 10px; font-size: 22px; }
+    h3 { margin: 10px 0 8px; font-size: 18px; }
+    p { color: var(--muted); line-height: 1.55; }
+
+    .steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0 16px;
+    }
+    .step-pill {
+      border: 1px solid #34557f;
+      border-radius: 999px;
+      padding: 6px 11px;
+      background: #132540;
+      color: #c8d6ea;
+      font-weight: 600;
+      font-size: 12px;
+    }
+    .step-pill.active {
+      background: #245e9c;
+      border-color: #245e9c;
+      color: #fff;
+    }
+
+    .step-panel { display: none; }
+    .step-panel.active { display: block; }
+
+    .install, .consent, .desc, .start-panel {
+      margin: 10px 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      background: rgba(0,0,0,0.2);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .warning {
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .download-links a { color: #8ac7ff; font-weight: 600; }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+    .tab-btn {
+      border: 1px solid #34557f;
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: #132540;
+      color: #c8d6ea;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .tab-btn.active {
+      background: #245e9c;
+      border-color: #245e9c;
+      color: #fff;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .tab-panel ol { margin: 8px 0 0 18px; padding: 0; }
+    .tab-panel li { margin: 6px 0; }
+    .tutorial-guide {
+      margin-top: 10px;
+      display: grid;
+      gap: 14px;
+    }
+    .tutorial-step {
+      border: 1px solid #2a3d5d;
+      border-radius: 10px;
+      padding: 10px;
+      background: rgba(0,0,0,0.18);
+    }
+    .tutorial-step h4 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: #d9e6fb;
+    }
+    .tutorial-step img {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid #2a3d5d;
+      display: block;
+      margin-top: 8px;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: 12px;
+      margin: 10px 0 18px;
+    }
+    .field { flex: 1 1 290px; }
+    .field label {
+      display: block;
+      margin-bottom: 7px;
+      color: #c7d4ea;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .field input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid #2a3d5d;
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    .consent-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 10px;
+      color: #d2ddef;
+      font-size: 14px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      color: white;
+      background: var(--btn);
+      border: 1px solid transparent;
+      padding: 11px 17px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: background .2s;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--btn-hover); }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .hint {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #b7c6dc;
+    }
+    code { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <p role="status" id="connectionStatus" style="max-width:60rem;margin:.75rem auto;padding:0 1rem">Connecting to the study…</p>
+  <main class="card" inert>
+    <h1>X Live Study</h1>
+
+    <div class="steps" aria-label="Study steps">
+      <span class="step-pill active" data-step-pill="1">Step 1: Task</span>
+      <span class="step-pill" data-step-pill="2">Step 2: Plugin</span>
+      <span class="step-pill" data-step-pill="3">Step 3: Consent</span>
+      <span class="step-pill" data-step-pill="4">Step 4: Start</span>
+    </div>
+
+    <section class="step-panel active" data-step="1">
+      <div class="desc">
+        <h2>Task Description</h2>
+        <p>Study contact: <a href="/" target="_blank" rel="noopener">Shuning Zhang</a> · <a href="mailto:Zhang.sn314@gmail.com">Zhang.sn314@gmail.com</a></p>
+        <p>
+          In this study, you will view one post on X and provide your evaluation by clicking <strong>Rate</strong>.
+          We may also show comments below the post. Please focus on the target post and provide your rating.
+          After you complete the required rating and final questions, the study will end.
+        </p>
+      </div>
+      <div class="nav">
+        <button class="btn" type="button" data-nav="next">Next</button>
+      </div>
+    </section>
+
+    <section class="step-panel" data-step="2">
+      <p class="warning">
+        Please ensure the study extension is installed. If not, please download, unpack and load it first.
+        Only after you install the plugin, you can complete the study and receive the completion code and redirection url.
+        Otherwise, you have to return the study.
+      </p>
+
+      <div class="install">
+        <div class="download-links">
+          Download: <a href="../assets/downloads/x-extension-v1.0.2.zip">X Study Extension (.zip)</a>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Browser install tabs">
+          <button class="tab-btn active" role="tab" data-tab="chrome">Chrome</button>
+          <button class="tab-btn" role="tab" data-tab="edge">Edge</button>
+          <button class="tab-btn" role="tab" data-tab="firefox">Firefox</button>
+          <button class="tab-btn" role="tab" data-tab="safari">Safari</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="chrome">
+          <h3>Chrome (Supported)</h3>
+          <div class="tutorial-guide">
+            <div class="tutorial-step">
+              <h4>1. Open <code>chrome://extensions</code> and turn on <code>Developer mode</code>.</h4>
+              <img src="../assets/tutorial/chrome/01-developer-mode-on.png" alt="Chrome extensions page with Developer mode highlighted" />
+            </div>
+            <div class="tutorial-step">
+              <h4>2. Click <code>Load unpacked</code>, select folder <code>x-community-note-extension</code>, then click <code>Select</code>.</h4>
+              <img src="../assets/tutorial/chrome/02-load-unpacked-select-folder.png" alt="Chrome load unpacked dialog selecting x-community-note-extension folder and clicking Select" />
+            </div>
+            <div class="tutorial-step">
+              <h4>3. Confirm <code>X Perspective Rating</code> appears and is enabled.</h4>
+              <img src="../assets/tutorial/chrome/03-extension-loaded.png" alt="Chrome extension list showing X Perspective Rating loaded" />
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="edge">
+          <h3>Edge (Supported)</h3>
+          <ol>
+            <li>Download and unpack <code>x-extension-v1.0.2.zip</code>.</li>
+            <li>Open <code>edge://extensions</code>.</li>
+            <li>Enable <code>Developer mode</code>.</li>
+            <li>Click <code>Load unpacked</code> and choose the unpacked extension folder.</li>
+          </ol>
+        </div>
+
+        <div class="tab-panel" data-panel="firefox">
+          <h3>Firefox (Supported, temporary local install)</h3>
+          <ol>
+            <li>Download and unpack <code>x-extension-v1.0.2.zip</code>.</li>
+            <li>Open <code>about:debugging#/runtime/this-firefox</code>.</li>
+            <li>Click <code>Load Temporary Add-on</code>.</li>
+            <li>Select <code>manifest.json</code> in the unpacked folder.</li>
+          </ol>
+          <p>Note: temporary add-on usually requires reloading after Firefox restart.</p>
+        </div>
+
+        <div class="tab-panel" data-panel="safari">
+          <h3>Safari (Temporary Local Install)</h3>
+          <p>Follow these exact steps in Safari:</p>
+          <div class="tutorial-guide">
+            <div class="tutorial-step">
+              <h4>1. Confirm the extension folder is downloaded and unzipped.</h4>
+              <img src="../assets/tutorial/safari/01-downloads.png" alt="Safari downloads panel showing x-community-note-extension folder" />
+            </div>
+            <div class="tutorial-step">
+              <h4>2. Open Safari menu → Settings.</h4>
+              <img src="../assets/tutorial/safari/02-safari-settings-menu.png" alt="Safari menu with Settings highlighted" />
+            </div>
+            <div class="tutorial-step">
+              <h4>3. Go to Advanced and enable “Show features for web developers”.</h4>
+              <img src="../assets/tutorial/safari/03-advanced-show-dev-features.png" alt="Safari Advanced settings showing Show features for web developers" />
+            </div>
+            <div class="tutorial-step">
+              <h4>4. Open Developer tab and enable “Allow unsigned extensions”.</h4>
+              <img src="../assets/tutorial/safari/04-developer-allow-unsigned.png" alt="Safari Developer settings with Allow unsigned extensions enabled" />
+            </div>
+            <div class="tutorial-step">
+              <h4>5. Click “Add Temporary Extension...” and select the extension folder.</h4>
+              <img src="../assets/tutorial/safari/05-add-temp-extension-select-folder.png" alt="File chooser selecting x-community-note-extension folder and clicking Select" />
+            </div>
+            <div class="tutorial-step">
+              <h4>6. Verify “X Perspective Rating” appears in Extensions and is enabled.</h4>
+              <img src="../assets/tutorial/safari/06-extension-installed.png" alt="Safari Extensions page showing X Perspective Rating installed" />
+            </div>
+            <div class="tutorial-step">
+              <h4>7. On first use, allow website access when prompted.</h4>
+              <img src="../assets/tutorial/safari/07-website-permission-prompt.png" alt="Safari permission prompt for extension website access" />
+            </div>
+          </div>
+          <p class="hint">If images are missing, place the tutorial screenshots in <code>x-live-prolific-study/static/tutorial/safari/</code> with the filenames shown above.</p>
+        </div>
+      </div>
+
+      <div class="nav">
+        <button class="btn" type="button" data-nav="prev">Back</button>
+        <button class="btn" type="button" data-nav="next">Next</button>
+      </div>
+    </section>
+
+    <section class="step-panel" data-step="3">
+      <div class="row">
+        <div class="field">
+          <label for="pid">Prolific PID</label>
+          <input id="pid" type="text" placeholder="Enter your Prolific PID" value="" />
+        </div>
+      </div>
+
+      <div class="consent">
+        <h2>Informed Consent</h2>
+        <p>
+          You are invited to participate in a research study on social media interactions. Your participation is voluntary.
+          We will collect your rating responses, demographics and interactions with the study controls for research purposes. You may stop at any time and delete your data.
+          If you have any questions, involving to quit the study or delete the data, please feel free to contact: Zhang.sn314@gmail.com
+        </p>
+        <label class="consent-check">
+          <input id="consentCheck" type="checkbox" />
+          <span>I have read and understood the information above, and I agree to participate in this study.</span>
+        </label>
+      </div>
+
+      <div class="nav">
+        <button class="btn" type="button" data-nav="prev">Back</button>
+        <button class="btn" type="button" data-nav="next" id="toStartBtn">Next</button>
+      </div>
+    </section>
+
+    <section class="step-panel" data-step="4">
+      <div class="start-panel">
+        <h2>Start Experiment</h2>
+        <p>
+          Log in to <code>x.com</code>, then open the assigned post.
+          If you are already logged in, click <strong>View Post</strong> directly.
+        </p>
+        <div class="controls">
+          <a class="btn" id="loginBtn" href="https://x.com/i/flow/login" target="_blank" rel="noopener">Login to X</a>
+          <a class="btn" id="viewPostBtn"  target="_blank" rel="noopener">View Post</a>
+        </div>
+        <p class="hint">
+          On X, you can finish via the rating card or the manual <strong>Finish Study</strong> floating button.
+        </p>
+      </div>
+      <div class="nav">
+        <button class="btn" type="button" data-nav="prev">Back</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="../entry.js"></script>
+  <script>
+    startStudy("/between/", function (context) {
+      const stepPanels = Array.from(document.querySelectorAll('.step-panel'));
+      const stepPills = Array.from(document.querySelectorAll('.step-pill'));
+      let currentStep = 1;
+
+      function showStep(step) {
+        currentStep = Math.max(1, Math.min(4, step));
+        stepPanels.forEach((panel) => panel.classList.toggle('active', Number(panel.getAttribute('data-step')) === currentStep));
+        stepPills.forEach((pill) => pill.classList.toggle('active', Number(pill.getAttribute('data-step-pill')) === currentStep));
+      }
+
+      document.querySelectorAll('[data-nav="next"]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (currentStep === 3) {
+            const checked = document.getElementById('consentCheck').checked;
+            if (!checked) {
+              alert('Please provide informed consent before continuing.');
+              return;
+            }
+          }
+          showStep(currentStep + 1);
+        });
+      });
+      document.querySelectorAll('[data-nav="prev"]').forEach((btn) => {
+        btn.addEventListener('click', () => showStep(currentStep - 1));
+      });
+
+      const pidInput = document.getElementById('pid');
+      const consentCheck = document.getElementById('consentCheck');
+      const loginBtn = document.getElementById('loginBtn');
+      const viewBtn = document.getElementById('viewPostBtn');
+      const initialPostUrl = viewBtn.getAttribute('href');
+      const baseLoginUrl = loginBtn.getAttribute('href');
+      let currentPostUrl = initialPostUrl;
+      let currentVariant = context.variant;
+
+      function appendPid(url, pid) {
+        if (!pid) return url;
+        const sep = url.includes('?') ? '&' : '?';
+        return `${url}${sep}ppid=${encodeURIComponent(pid)}`;
+      }
+
+      function appendVariant(url, variant) {
+        if (!variant) return url;
+        const sep = url.includes('?') ? '&' : '?';
+        return `${url}${sep}variant=${encodeURIComponent(variant)}`;
+      }
+
+      function syncHref() {
+        const pid = (pidInput.value || '').trim();
+        const url = new URL(appendVariant(appendPid(currentPostUrl, pid), currentVariant));
+        url.searchParams.set('api_base', BACKEND + '/between');
+        url.searchParams.set('complete_code', context.complete_code);
+        viewBtn.setAttribute('href', url.toString());
+        loginBtn.setAttribute('href', appendPid(baseLoginUrl, pid));
+      }
+
+      async function refreshAssignedPost() {
+        const pid = (pidInput.value || '').trim();
+        try {
+          const q = new URLSearchParams({ participant_id: pid, post_url: initialPostUrl });
+          const res = await fetch(BACKEND + `/between/api/assign_post?${q.toString()}`);
+          const data = await res.json();
+          currentPostUrl = data && data.ok && data.post_url ? data.post_url : initialPostUrl;
+          currentVariant = data && data.ok && data.variant ? data.variant : currentVariant;
+        } catch (_) {
+          currentPostUrl = initialPostUrl;
+        }
+        syncHref();
+      }
+
+      let assignTimer = null;
+      pidInput.addEventListener('input', () => {
+        if (assignTimer) clearTimeout(assignTimer);
+        assignTimer = setTimeout(refreshAssignedPost, 220);
+      });
+
+      consentCheck.addEventListener('change', async () => {
+        const checked = consentCheck.checked;
+        const pid = (pidInput.value || '').trim();
+        try {
+          await fetch(BACKEND + '/between/api/consent', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ participant_id: pid, consent: checked, post_url: currentPostUrl })
+          });
+        } catch (_) {}
+      });
+
+      const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+      const tabPanels = Array.from(document.querySelectorAll('.tab-panel'));
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tab = btn.getAttribute('data-tab');
+          tabButtons.forEach((b) => b.classList.toggle('active', b === btn));
+          tabPanels.forEach((panel) => panel.classList.toggle('active', panel.getAttribute('data-panel') === tab));
+        });
+      });
+
+      syncHref();
+      refreshAssignedPost();
+      showStep(1);
+    });
+  </script>
+</body>
+</html>

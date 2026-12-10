@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430" role="img" aria-labelledby="title desc">
+  <title id="title">Rate Post button guide</title>
+  <desc id="desc">A dark X-style page mockup highlighting the bottom-right Rate Post button used for rating.</desc>
+  <rect width="760" height="430" fill="#050505"/>
+  <rect x="38" y="0" width="104" height="430" fill="#000" stroke="#222832" stroke-width="1"/>
+  <circle cx="90" cy="54" r="18" fill="none" stroke="#f2f6fb" stroke-width="5"/>
+  <path d="M78 67 L103 42" stroke="#f2f6fb" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="108" cy="36" r="6" fill="#1d9bf0"/>
+  <path d="M74 143 L104 143 L104 178 L89 166 L74 178 Z" fill="none" stroke="#f2f6fb" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="174" y="0" width="520" height="430" fill="#050505" stroke="#242a31" stroke-width="1"/>
+  <text x="198" y="44" fill="#8d949e" font-family="Arial, Helvetica, sans-serif" font-size="22">10:21 PM · Feb 26, 2026 ·</text>
+  <text x="525" y="44" fill="#f2f6fb" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">1.7M Views</text>
+  <line x1="198" y1="84" x2="668" y2="84" stroke="#242a31" stroke-width="2"/>
+  <g fill="none" stroke="#777f89" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.95">
+    <path d="M212 126 C212 115 221 108 234 108 C248 108 257 115 257 127 C257 139 246 146 229 146 L218 154 L221 144 C215 141 212 135 212 126 Z"/>
+    <path d="M348 110 L348 145 M334 124 L348 110 L363 124 M363 145 L391 145 M391 145 L391 112"/>
+    <path d="M496 112 C507 99 532 106 532 126 C532 145 496 162 496 162 C496 162 460 145 460 126 C460 106 485 99 496 112 Z"/>
+    <path d="M604 110 L628 110 L628 158 L616 148 L604 158 Z"/>
+  </g>
+  <g fill="#777f89" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700">
+    <text x="272" y="137">1.5K</text>
+    <text x="404" y="137">17K</text>
+    <text x="548" y="137">96K</text>
+    <text x="640" y="137">6K</text>
+  </g>
+  <line x1="198" y1="198" x2="668" y2="198" stroke="#242a31" stroke-width="2"/>
+  <text x="198" y="240" fill="#737b86" font-family="Arial, Helvetica, sans-serif" font-size="20">Relevant</text>
+  <line x1="198" y1="284" x2="668" y2="284" stroke="#242a31" stroke-width="2"/>
+  <g filter="url(#glow)">
+    <rect x="578" y="286" width="118" height="72" rx="22" fill="#101010" stroke="#2a3038" stroke-width="2"/>
+    <circle cx="637" cy="322" r="20" fill="none" stroke="#f3f7fb" stroke-width="5"/>
+    <path d="M623 337 L654 306" stroke="#f3f7fb" stroke-width="5" stroke-linecap="round"/>
+    <rect x="526" y="348" width="162" height="54" rx="27" fill="#3498db" stroke="#146fae" stroke-width="3"/>
+    <text x="607" y="382" text-anchor="middle" fill="#fff" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700">Rate Post</text>
+  </g>
+  <path d="M610 344 C572 318 544 300 501 276" fill="none" stroke="#3498db" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 8"/>
+  <text x="286" y="269" fill="#e8eef9" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">Use the bottom-right Rate Post button</text>
+  <defs>
+    <filter id="glow" x="470" y="230" width="280" height="210" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.45 0 0 0 0 0.72 0 0 0 0 1 0 0 0 0.55 0"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+</svg>

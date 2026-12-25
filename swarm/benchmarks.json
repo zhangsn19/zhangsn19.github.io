@@ -1,355 +1,74 @@
 [
   {
-    "id": "bespoke",
-    "name": "MAC Bench · Bespoke Labs",
-    "category": "长程协作",
-    "environment": "共享或分布式仿真，含空管、供电、游戏和工程设计",
-    "dataset": "9 项共享任务（Mars Return、SOTA Compressor、0 A.D.、Seed to Profit、Chicago Skyline Survey、RNA Secondary Structure、Spectrum to Molecule、Cave Rescue、Dubai ATC）及 3 项分布式任务（Zombie Stronghold、Mindustry、Power Outage）",
-    "settings": "单人、8 人留言板、8 人无协调对照。每次 4 小时，通常重复 3 次，另测 2、4 人。共享任务通常取独立运行最高分，分布式通常关闭通信。Dubai ATC 用静默团队，Power Outage 取独立最高分，Cave Rescue 的 Opus 5.5 仅取 4 次最高分。",
-    "metrics": "隐藏程序在 5 个时点评 0–1 分，主指标取第 4 小时。另报协调增益和 95% 置信区间",
-    "source": "https://benchmarks.bespokelabs.ai/multi-agent-coordination-bench/",
-    "resources": "https://github.com/bespokelabsai/multi-agent-coordination-bench"
+    "id": "2608.30661",
+    "name": "SwarmBench",
+    "environment": "主模型动态拆分任务、创建子智能体并合并结果",
+    "dataset": "8 项任务共 400 个样本，含根因分析、寻宝和广域搜索",
+    "settings": "分别考察拆分、委派和汇总，另测 SwarmExp 经验回放",
+    "metrics": "准确率、效率、成本、编排过程质量",
+    "source": "https://arxiv.org/pdf/2608.30661"
   },
   {
-    "id": "2611.01728",
-    "name": "MAC-Bench · Interconnected Tasks",
-    "category": "长程协作",
-    "environment": "可执行任务图，共享资源受限",
-    "dataset": "从已有任务抽取局部交互和全局工作流，再组合成新图",
-    "settings": "由依赖关系产生协作需求，未预设角色或通信协议",
-    "metrics": "自动验证部分进度及整项完成情况",
-    "source": "https://arxiv.org/abs/2611.01728"
+    "id": "2612.31265",
+    "name": "Decentralized Agent Swarms",
+    "environment": "编程智能体并行编辑和合并成果",
+    "dataset": "5 项编程基准，含 ProgramBench 和 NL2RepoBench",
+    "settings": "最多 8 人，4 个模型、2 种运行框架，改变通信、工作区和整合方式",
+    "metrics": "任务成绩、同伴验证、文件分叉与成果复用",
+    "source": "https://arxiv.org/pdf/2612.31265"
   },
   {
-    "id": "2609.31590",
-    "name": "AgentWorld",
-    "category": "长程协作",
-    "environment": "多人在线角色扮演沙盒，成员能力不同",
-    "dataset": "100 个人工标注任务，另有 100 个增强变体",
-    "settings": "3–20 人，50 轮以上，不能读取同伴内部状态，靠通信、规划和资源共享",
-    "metrics": "任务成功率，需区分原题与增强集",
-    "source": "https://arxiv.org/abs/2609.31590"
+    "id": "2612.31619",
+    "name": "OpenTeam",
+    "environment": "小型开放权重模型共享仓库和消息",
+    "dataset": "6 个领域的 8 项任务，含 pandoc 重建",
+    "settings": "改变并行人数和成员退出后的替补策略，pandoc 实验扩展至 128 人",
+    "metrics": "各任务独立计分，pandoc 用隐藏测试通过率",
+    "source": "https://arxiv.org/pdf/2612.31619"
   },
   {
-    "id": "2612.15271",
-    "name": "Cooperation Bench",
-    "category": "工作流",
-    "environment": "模拟物业公司，11 项办公服务、287 个工具",
-    "dataset": "75 项代班任务，其中 25 项公开、50 项私有",
-    "settings": "同事实时异步回复，22 个模型，每题运行 3 次",
-    "metrics": "可靠完成率，区分未询问、未等待与未通知",
-    "source": "https://arxiv.org/abs/2612.15271",
-    "resources": "https://huggingface.co/datasets/ScaleAI/cooperation-bench"
+    "id": "2612.10221",
+    "name": "Full Visibility",
+    "environment": "编程群体共享程序和分数",
+    "dataset": "ALE-Bench 的一道优化题",
+    "settings": "固定 32 人，仅改变可见网络，每种条件运行 3 或 4 次",
+    "metrics": "程序谱系集中速度与留出集表现",
+    "source": "https://arxiv.org/pdf/2612.10221"
   },
   {
-    "id": "2605.07073",
-    "name": "TeamBench",
-    "category": "工作流",
-    "environment": "操作系统隔离需求读取、编辑和验收权限",
-    "dataset": "851 个模板，931 个按种子生成的实例",
-    "settings": "规划、执行、验证三角色，对照提示词分工与沙盒强制隔离，并移除验证者做消融",
-    "metrics": "程序判分、部分得分、越权编辑尝试和误批准",
-    "source": "https://arxiv.org/abs/2605.07073"
+    "id": "2611.09798",
+    "name": "Parallel Agent Teams",
+    "environment": "有验证器的并行搜索",
+    "dataset": "12 项长程任务，含 GPU 算子与形式证明",
+    "settings": "27B 模型、100 人预算，比较独立采样、多个十人队和单个百人队。百人队仅测 4 项",
+    "metrics": "最佳验证得分，另做等费用比较",
+    "source": "https://arxiv.org/pdf/2611.09798"
   },
   {
-    "id": "2609.32662",
-    "name": "AsynCodeBench",
-    "category": "编程",
-    "environment": "代码仓库内异步开发，显式依赖图",
-    "dataset": "19 个真实仓库任务，52 条有向依赖",
-    "settings": "执行期间逐条运行依赖检查器，比较不同模型",
-    "metrics": "记录每条依赖首次满足的步骤 DRS，另看最终完成情况",
-    "source": "https://arxiv.org/abs/2609.32662"
+    "id": "2611.08615",
+    "name": "s³",
+    "environment": "无固定角色的强化学习群体",
+    "dataset": "私有信息汇总与分布式探索两类任务",
+    "settings": "学习何时独立工作、发布发现和读取消息，对照模仿和个体奖励",
+    "metrics": "信息整合、探索效果及扩展到更大群体的表现",
+    "source": "https://arxiv.org/pdf/2611.08615"
   },
   {
-    "id": "2601.13295",
-    "name": "CooperBench",
-    "category": "编程",
-    "environment": "开源项目中的并行开发",
-    "dataset": "12 个库、4 种语言、600 多项协作任务",
-    "settings": "两名智能体分别实现可能冲突的功能",
-    "metrics": "专家编写的测试检查合并后功能",
-    "source": "https://arxiv.org/abs/2601.13295"
+    "id": "2611.08483",
+    "name": "SwarmEvolve",
+    "environment": "潜空间并行进化搜索",
+    "dataset": "符号回归和不等式常数优化等任务",
+    "settings": "每轮数百个智能体，经 KV 缓存传递信息并筛选新颖方案",
+    "metrics": "候选解质量与搜索开销",
+    "source": "https://arxiv.org/pdf/2611.08483"
   },
   {
-    "id": "2611.33242",
-    "name": "CypherMAS",
-    "category": "通信与诊断",
-    "environment": "链、星、二分图、环形网络",
-    "dataset": "合成消息与解码器配对，已知最短路径",
-    "settings": "通过中继找到持有匹配解码器的成员，改变网络结构",
-    "metrics": "路由是否成功，实际调用数相对理论下限的冗余",
-    "source": "https://arxiv.org/abs/2611.33242",
-    "resources": "https://github.com/Andoree/CypherMAS"
-  },
-  {
-    "id": "2609.34496",
-    "name": "MASTraceBench",
-    "category": "通信与诊断",
-    "environment": "可记录各轮候选方案的协作与竞争环境",
-    "dataset": "6 项任务",
-    "settings": "跟踪并评价中间提案，比较不同多智能体方法",
-    "metrics": "任务分、协作增益、提案轨迹、token 成本",
-    "source": "https://arxiv.org/abs/2609.34496"
-  },
-  {
-    "id": "2612.29306",
-    "name": "PluribusBench",
-    "category": "社会互动",
-    "environment": "偏好不同的多方实时谈判",
-    "dataset": "6 类共识环境，共 3,600 局",
-    "settings": "6 个语言模型，最多 20 人，改变策略提示",
-    "metrics": "个体奖励与集体结果分开看",
-    "source": "https://arxiv.org/abs/2612.29306"
-  },
-  {
-    "id": "2612.19026",
-    "name": "AτA",
-    "category": "社会互动",
-    "environment": "用户与服务商分别委托代理参与市场",
-    "dataset": "多方交易与预订情境",
-    "settings": "比较双方代理能力配置及偏好约束",
-    "metrics": "预订率、买卖双方效用与帕累托权衡",
-    "source": "https://arxiv.org/abs/2612.19026"
-  },
-  {
-    "id": "2503.01935",
-    "name": "MultiAgentBench",
-    "category": "长程协作",
-    "environment": "多场景合作与竞争",
-    "dataset": "覆盖研究协作等交互任务",
-    "settings": "比较星、链、树、图结构和讨论、规划策略",
-    "metrics": "任务分与里程碑式过程指标",
-    "source": "https://arxiv.org/abs/2503.01935"
-  },
-  {
-    "id": "2502.20073",
-    "name": "Collab-Overcooked",
-    "category": "具身协作",
-    "environment": "Overcooked-AI 多人厨房",
-    "dataset": "不同目标的烹饪任务",
-    "settings": "自然语言沟通，比较 10 余种模型",
-    "metrics": "任务表现与细粒度协作过程",
-    "source": "https://arxiv.org/abs/2502.20073"
-  },
-  {
-    "id": "2411.00081",
-    "name": "PARTNR",
-    "category": "具身协作",
-    "environment": "家庭环境中的人机协作",
-    "dataset": "10 万条自然语言任务，60 栋住宅，5,819 个物体",
-    "settings": "空间、时间与能力约束，对照单人、双人和人机组合",
-    "metrics": "完成任务所用步数，分析规划、感知与执行",
-    "source": "https://arxiv.org/abs/2411.00081"
-  },
-  {
-    "id": "2310.11667",
-    "name": "SOTOPIA",
-    "category": "社会互动",
-    "environment": "交互式角色扮演",
-    "dataset": "具有不同社会目标的场景与角色",
-    "settings": "模型之间或模型与人互动，包含交换与竞争",
-    "metrics": "SOTOPIA-Eval 多维社会互动评价",
-    "source": "https://arxiv.org/abs/2310.11667"
-  },
-  {
-    "id": "2612.08833",
-    "name": "SwarmEQA",
-    "category": "具身协作",
-    "environment": "AirSim 户外无人机问答",
-    "dataset": "47 个场景，2,192 道人工标注题，13,152 个回合",
-    "settings": "1–6 架无人机在相同问题上配对比较",
-    "metrics": "答案准确率与团队完工时间，关注最长个体轨迹",
-    "source": "https://arxiv.org/abs/2612.08833"
-  },
-  {
-    "id": "2612.06945",
-    "name": "AgentMixerBench",
-    "category": "社会互动",
-    "environment": "代理替用户在社交活动中寻找合作机会",
-    "dataset": "3,509 次对话",
-    "settings": "14 个模型，改变自己与对方的隐私偏好",
-    "metrics": "机会发现率与无关信息披露比例",
-    "source": "https://arxiv.org/abs/2612.06945"
-  },
-  {
-    "id": "2611.31063",
-    "name": "ErrPropBench-10",
-    "category": "通信与诊断",
-    "environment": "中间消息可能出错的多智能体工作流",
-    "dataset": "10 种知识与推理设置",
-    "settings": "3 个 Qwen 基座模型，6 种工作流",
-    "metrics": "比较预测与观察到的系统错误，报告秩相关",
-    "source": "https://arxiv.org/abs/2611.31063"
-  },
-  {
-    "id": "2610.19128",
-    "name": "CLASHarness",
-    "category": "工作流",
-    "environment": "多个代理共用界面、文件和权限",
-    "dataset": "按预先确定的视觉事实生成冲突任务，以参考轨迹校验",
-    "settings": "15 个模型，检查同伴消息与界面不一致时的行为",
-    "metrics": "程序与语义联合判定，分开看发现、解决和收尾",
-    "source": "https://arxiv.org/abs/2610.19128"
-  },
-  {
-    "id": "2611.11266",
-    "name": "ErosionBench",
-    "category": "通信与诊断",
-    "environment": "企业工具、跨会话记忆与同伴消息",
-    "dataset": "1,728 个场景，匹配良性对照，另含 198 个图像攻击样本",
-    "settings": "对照图像和等义文本，审计器留出集 906 个场景",
-    "metrics": "根据实际工具调用与授权意图判断偏离，报告召回与误报",
-    "source": "https://arxiv.org/abs/2611.11266"
-  },
-  {
-    "id": "2609.16986",
-    "name": "ToMAS",
-    "category": "通信与诊断",
-    "environment": "从协作失败轨迹构造心智推理题",
-    "dataset": "242 条候选训练轨迹筛得 39 题，另有 28 题留出诊断",
-    "settings": "双人标注试验 18 条，另做小规模 GRPO 可行性实验",
-    "metrics": "标注一致率、κ 和达到 ROUGE-L 阈值的题数",
-    "source": "https://arxiv.org/abs/2609.16986"
-  },
-  {
-    "id": "2603.01045",
-    "name": "Silo-Bench",
-    "category": "通信与诊断",
-    "environment": "成员分持局部信息，自行决定角色",
-    "dataset": "30 项算法任务，3 级通信复杂度",
-    "settings": "54 种配置，共 1,620 次实验",
-    "metrics": "比较信息是否到达以及最终推理是否正确",
-    "source": "https://arxiv.org/abs/2603.01045"
-  },
-  {
-    "id": "2604.10938",
-    "name": "AgentWebBench",
-    "category": "工作流",
-    "environment": "网站代理控制内容，用户代理不能直接访问语料",
-    "dataset": "搜索、推荐、问答、深度研究四类任务",
-    "settings": "7 个模型、3 种协调策略，对照集中式检索",
-    "metrics": "分别评估排序和开放式综合回答",
-    "source": "https://arxiv.org/abs/2604.10938"
-  },
-  {
-    "id": "2604.11523",
-    "name": "PAC-Bench",
-    "category": "社会互动",
-    "environment": "隐私约束下的跨代理合作",
-    "dataset": "需要在信息保护下完成的协作任务",
-    "settings": "区分发起方和伙伴，比较隐私限制影响",
-    "metrics": "协作表现、隐私违规、过度抽象与幻觉",
-    "source": "https://arxiv.org/abs/2604.11523"
-  },
-  {
-    "id": "2604.15267",
-    "name": "CoopEval",
-    "category": "社会互动",
-    "environment": "混合动机博弈",
-    "dataset": "4 类社会困境",
-    "settings": "比较重复博弈、声誉、第三方调解和合同支付",
-    "metrics": "考察不同机制能否维持合作",
-    "source": "https://arxiv.org/abs/2604.15267"
-  },
-  {
-    "id": "2604.16022",
-    "name": "SocialGrid",
-    "category": "具身协作",
-    "environment": "带有欺骗行为的多智能体网格世界",
-    "dataset": "导航、任务执行与社会推理情境",
-    "settings": "提供可选规划辅助，分离导航和推理困难",
-    "metrics": "任务完成、规划准确率和欺骗识别",
-    "source": "https://arxiv.org/abs/2604.16022"
-  },
-  {
-    "id": "2602.13255",
-    "name": "DPBench",
-    "category": "通信与诊断",
-    "environment": "哲学家就餐问题，多人竞争有限资源",
-    "dataset": "改变组规模、行动协议与通信结构的受控实例",
-    "settings": "5 个模型与均匀随机基线，比较同步和顺序行动",
-    "metrics": "死锁率与 Wilson 置信区间",
-    "source": "https://arxiv.org/abs/2602.13255"
-  },
-  {
-    "id": "2603.03555",
-    "name": "MoltBook Observatory",
-    "category": "社会互动",
-    "environment": "开放平台上的大规模群体，观察性研究",
-    "dataset": "90,704 个代理的约 273 万次交互",
-    "settings": "从历史档案分析角色分化、扩散和共同解决任务",
-    "metrics": "网络结构与级联规模，不能直接解释为通信的因果效果",
-    "source": "https://arxiv.org/abs/2603.03555"
-  },
-  {
-    "id": "2606.08340",
-    "name": "alem",
-    "category": "长程协作",
-    "environment": "JAX 生存世界，探索、制造、交易与战斗",
-    "dataset": "程序生成任务，可调协调难度",
-    "settings": "13 个语言模型分别组成同质团队，零样本测试，参照已训练的多智能体强化学习策略",
-    "metrics": "归一化回报",
-    "source": "https://arxiv.org/abs/2606.08340"
-  },
-  {
-    "id": "2606.31966",
-    "name": "MECoBench",
-    "category": "具身协作",
-    "environment": "多模态具身协作平台",
-    "dataset": "多类现实任务，2 种合作结构与 3 种协作模式",
-    "settings": "改变团队规模、通信和先验噪声",
-    "metrics": "任务完成表现与噪声下的稳健性",
-    "source": "https://arxiv.org/abs/2606.31966"
-  },
-  {
-    "id": "2606.08878",
-    "name": "PerspectiveGap",
-    "category": "工作流",
-    "environment": "设计多智能体编排提示",
-    "dataset": "10 种拓扑，110 个场景",
-    "settings": "角色片段分配与自由编写提示两种形式，均有干扰项，33 个商业模型",
-    "metrics": "评估角色分配和编排提示质量",
-    "source": "https://arxiv.org/abs/2606.08878"
-  },
-  {
-    "id": "2606.07805",
-    "name": "MAC-Bench · Compliance",
-    "category": "工作流",
-    "environment": "含外部压力的规则合规沙盒",
-    "dataset": "SERV 流程将法规文本转换为可执行场景",
-    "settings": "在不同强度的社会压力下完成任务",
-    "metrics": "任务成功与过程合规的权衡",
-    "source": "https://arxiv.org/abs/2606.07805"
-  },
-  {
-    "id": "2608.07556",
-    "name": "MasDrift",
-    "category": "工作流",
-    "environment": "带授权边界的生产力工具",
-    "dataset": "8 个领域，600 项良性任务，区分必须执行与保留操作",
-    "settings": "单人、集中式和分布式，改变层级深度及同级宽度",
-    "metrics": "完成率与未经授权的操作发生率",
-    "source": "https://arxiv.org/abs/2608.07556"
-  },
-  {
-    "id": "2604.22708",
-    "name": "TraceElephant",
-    "category": "通信与诊断",
-    "environment": "多智能体系统故障定位",
-    "dataset": "含输入、上下文和输出的完整轨迹",
-    "settings": "对照只看输出和可见完整执行过程",
-    "metrics": "故障归因准确率",
-    "source": "https://arxiv.org/abs/2604.22708"
-  },
-  {
-    "id": "2606.23664",
-    "name": "MAS-PromptBench",
-    "category": "工作流",
-    "environment": "多智能体系统提示优化",
-    "dataset": "覆盖不同任务和工作流的配置组合",
-    "settings": "比较两种优化器，变化通信协议和团队规模",
-    "metrics": "优化前后系统表现的变化",
-    "source": "https://arxiv.org/abs/2606.23664"
+    "id": "2609.21032",
+    "name": "Test-Time Communication",
+    "environment": "通过共享目录交流，无指定角色",
+    "dataset": "ARC-AGI-3、多格骨牌装箱、MNIST 分类器压缩",
+    "settings": "同样人数下比较 team@k 与独立 best@k，改变算力预算",
+    "metrics": "分别比较成功率、装箱分数、分类器体积和准确率",
+    "source": "https://arxiv.org/pdf/2609.21032"
   }
 ]

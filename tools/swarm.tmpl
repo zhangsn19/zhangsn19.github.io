@@ -1,0 +1,72 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Swarm 论文与实验看板 | Shuning Zhang</title>
+<meta name="description" content="Agent Swarm 研究索引与可视化看板，按论文、署名单位、OpenAlex 引用、编排、通信、集体行为和实验设置检索。">
+<link rel="canonical" href="https://zhangsn19.github.io/swarm/"><link rel="alternate" type="application/json" href="papers.json">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Agent Swarm Research Index","description":"Agent swarm research, institutional affiliations, OpenAlex citation counts and experimental settings.","dateModified":"@@date@@","url":"https://zhangsn19.github.io/swarm/","creator":{"@type":"Person","name":"Shuning Zhang"},"distribution":[{"@type":"DataDownload","contentUrl":"https://zhangsn19.github.io/swarm/papers.json","encodingFormat":"application/json"},{"@type":"DataDownload","contentUrl":"https://zhangsn19.github.io/swarm/benchmarks.csv","encodingFormat":"text/csv"}]}</script>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1240px;padding:0 4vw 60px;font:16px/1.55 system-ui,sans-serif;color:#142f41;background:#fbfcfc}
+a{color:#135f88;text-decoration:none}a:hover{text-decoration:underline}nav,.line,.controls{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+nav{padding:20px 0;border-bottom:1px solid #cfdbde;font-size:15px}nav a:first-child{margin-right:auto;color:inherit;font-weight:700}
+header{padding:32px 0 19px}h1,h2,h3,p{margin:0}h1{font-size:clamp(37px,5vw,62px);line-height:1.1;letter-spacing:-.055em}h1 span{margin-left:.08em;color:#087b70}header .line{align-items:baseline;margin-bottom:12px}header b{font-size:19px}small,.units,p,summary,output{color:#526976;font-size:14px}summary{cursor:pointer}details{margin-top:10px}details p{padding:10px 0;max-width:88ch}
+.controls{gap:8px;margin:8px 0 16px}input,select,button{color:inherit;font:inherit;font-size:14px;border:1px solid #cbd8db;border-radius:6px;background:white;min-width:0;padding:9px 10px;max-width:100%}button,select{cursor:pointer}input{flex:1;min-width:190px}#org{max-width:220px}#clear{background:#193c4c;color:white;border-color:#193c4c}
+.summary,.grid{display:grid;gap:14px}.summary{grid-template-columns:repeat(4,1fr);background:#13354a;padding:16px 24px;border-radius:12px;color:white}.summary div{padding-left:20px;border-left:1px solid #426071}.summary div:first-child{padding-left:0;border:none}.summary small{color:#c6dce5;display:block}.summary b{font-size:32px;line-height:1.25;font-variant-numeric:tabular-nums}.grid{margin:14px 0 10px;grid-template-columns:1.1fr 1fr 1fr}.panel{background:white;border-radius:12px;padding:16px 18px;border:1px solid #d9e4e6;min-width:0}.panel h3{font-size:15px;margin-bottom:15px}.panel small{float:right;font-weight:400;font-size:12px;margin:3px 0}.bars{height:164px;display:flex;align-items:end;gap:3px}.bars button,.rank button{border:0;padding:0;background:none;border-radius:3px;font-size:12px;font-variant-numeric:tabular-nums}.bars button{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px}.bars i{width:72%;background:#188b80;border-radius:3px 3px 0 0}.rank button{display:grid;width:100%;align-items:center;grid-template-columns:minmax(0,1.7fr) 1fr 24px;gap:6px;height:32px;text-align:left}.rank span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.rank b{text-align:right}.rank i{height:8px;background:#4677a3;border-radius:2px}.rank em{background:#edf2f5;border-radius:2px;display:grid}#top i{background:#cf7b39}.rank button:hover,.bars button:hover{background:#edf6f5}button:disabled{cursor:default;color:#83949d}button[aria-pressed=true]{background:#d7efeb;color:#00534d}
+h2{font-size:23px;letter-spacing:-.025em}.heading{margin:34px 0 10px;justify-content:space-between}article{display:grid;grid-template-columns:1fr 80px;align-items:center;gap:16px;border-top:1px solid #d6e0e4;padding:17px 0;overflow-wrap:anywhere}article h3{font-size:18px;line-height:1.4;margin:4px 0}article a{color:#154f75}.count{text-align:center;font-size:24px;font-weight:700;color:#09746c}.count small{display:block;font-weight:400;font-size:12px}.units{margin-bottom:3px;color:#2c495b}article:target,tr:target{background:#e3f4f1}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;margin-top:16px}td,th{vertical-align:top;padding:14px 10px;text-align:left;border-bottom:1px solid #dae3e8;overflow-wrap:anywhere}th{background:#173949;color:white}td:first-child{font-weight:650}footer{margin-top:36px}footer a{margin-right:12px}[hidden]{display:none!important}
+@media(max-width:950px){.grid{grid-template-columns:1fr 1fr}.panel:first-child{grid-column:1/-1}.bars{height:126px}.summary{padding:14px}.summary div{padding-left:10px}.summary small{font-size:12px}}
+@media(max-width:680px){nav{gap:12px;font-size:13px}header{padding:24px 0 12px}header .line{gap:8px;flex-direction:column}header b{font-size:16px}.grid,.summary{gap:10px}.grid{grid-template-columns:1fr}.summary{grid-template-columns:1fr 1fr}.summary div:nth-child(3){border:none;padding:0}.summary b{font-size:26px}input,#org{max-width:100%;flex-basis:100%}select{flex:1;padding:8px 4px}article{grid-template-columns:1fr 48px;gap:8px}article h3{font-size:16px}.units,small{font-size:13px}.count{font-size:21px}table,tbody,tr,td{display:block;width:100%}thead{display:none}tr{padding:10px 0;border-top:2px solid #1f5767}td{padding:5px 0;border:0}td:first-child{font-size:18px}td[data-label]:before{content:attr(data-label);display:block;font-weight:bold;color:#006c63}}
+</style></head><body>
+<nav><a href="/">Shuning Zhang</a><a href="#overview">看板</a><a href="#papers">论文</a><a href="#benchmarks">实验</a><a href="#data">数据</a></nav>
+<header id="overview"><div class="line"><h1>Agent <span>Swarm</span></h1><b>智能体集群研究看板</b></div>
+<p>@@n@@ 篇专题论文　·　@@b@@ 组实验对照　·　引用快照 @@date@@</p>
+<details><summary>收录范围与统计口径</summary><p>聚焦语言模型智能体如何并行探索、动态分工、交换信息及形成群体行为。收录直接研究这些机制的论文，排除普通多智能体应用、物理机器人集群和仅含部分相关内容的综合模型报告。按 arXiv 编号去重，月份取自编号。样本来自 2026 年 arXiv 目录与题名检索，不能代表全领域发文量。</p>
+<p>引文来自 OpenAlex 的 cited_by_count，按 arXiv DOI 查询并核对标题，可能合并正式发表版本。点击每篇的被引数字可查看最新记录。0 表示快照中尚无记录。新论文积累引用的时间较短。署名单位依据论文及 OpenAlex 元数据整理，部分院系合并到学校。同一篇在每家单位各计一次，独立研究者不计入单位数。单位统计表示署名关系，不代表项目资助或背书。</p></details></header>
+<section id="dashboard" hidden>
+<div class="controls"><input id="q" type="search" placeholder="题名、作者、单位、arXiv 编号" aria-label="搜索论文"><select id="topic" aria-label="研究方向"><option value="">全部方向</option>@@topics@@</select><select id="month" aria-label="月份"><option value="">全部月份</option>@@months@@</select><select id="org" aria-label="署名单位"><option value="">全部单位</option>@@orgs@@</select><button id="clear">重置</button></div>
+<div class="summary"><div><small>收录论文</small><b id="n"></b></div><div><small>署名单位</small><b id="a"></b></div><div><small>累计被引</small><b id="c"></b></div><div><small>已有引用的论文</small><b id="z"></b></div></div>
+<div class="grid"><div class="panel"><h3>按月收录 <small>2026 · 篇</small></h3><div class="bars" id="bars"></div></div><div class="panel"><h3>参与单位 <small>前五 · 篇</small></h3><div class="rank" id="units"></div></div><div class="panel"><h3>高被引论文 <small>前五 · 次</small></h3><div class="rank" id="top"></div></div></div>
+<p>点击月份或单位筛选论文，再点一次取消。点击高被引论文跳到条目。同值按名称或编号排序。</p>
+</section>
+<div class="line heading" id="papers"><h2>专题论文　<output id="num"></output></h2><select id="sort" aria-label="论文排序"><option value="new">最新收录月份优先</option><option value="cit">引用次数从高到低</option></select></div>
+<p id="empty" hidden>未找到符合条件的论文，请调整筛选或点击重置。</p><section id="list">@@papers@@</section>
+<div class="line heading" id="benchmarks"><h2>Agent Swarm 实验对照</h2><a href="#overview">返回看板 ↑</a></div>
+<p>固定展示 @@b@@ 组实验。SwarmBench 是专门的编排评测，其他行整理方法论文中的实验。比较时请区分相同人数、相同时间与相同费用。</p>
+<table><thead><tr><th>论文 / Study</th><th>环境 / Environment</th><th>数据 / Dataset</th><th>设置 / Settings</th><th>指标 / Metrics</th></tr></thead><tbody>@@experiments@@</tbody></table>
+<footer id="data"><h2>开放数据</h2><p>论文、单位和被引　<a href="papers.csv">CSV</a><a href="papers.json">JSON</a></p><p>实验对照　<a href="benchmarks.csv">CSV</a><a href="benchmarks.json">JSON</a></p></footer>
+<script>
+const P=@@data@@, $=id=>document.getElementById(id),q=$('q'),org=$('org'),month=$('month'),topic=$('topic'),sort=$('sort')
+function button(root,label,fn){
+ const b=document.createElement('button');b.title=label;b.setAttribute('aria-label',label);b.onclick=fn;$(root).append(b);return b
+}
+function toggle(field,value){field.value=field.value===value?'':value;render()}
+function rank(root,rows){
+ $(root).replaceChildren()
+ if(!rows.length)$(root).textContent='暂无数据'
+ for(const [name,n,id] of rows.slice(0,5)){
+ const b=button(root,name+' · '+n,()=>{if(id){location.hash='p-'+id;$('p-'+id).scrollIntoView()}else toggle(org,name)})
+ b.innerHTML='<span></span><em><i></i></em><b></b>';b.firstChild.textContent=name;b.lastChild.textContent=n;b.querySelector('i').style.width=100*n/rows[0][1]+'%'
+ if(!id)b.setAttribute('aria-pressed',org.value===name)
+ }}
+function render(){
+ const words=q.value.toLowerCase().trim().split(/\s+/),a=new Map(),m=Array(12).fill(0),rows=[]
+ for(const p of P){
+ const el=$('p-'+p.id)
+ el.hidden=!!((org.value&&!p.affiliations.includes(org.value))||(month.value&&p.month!==month.value)||(topic.value&&p.topic!==topic.value)||!words.every(x=>el.textContent.toLowerCase().includes(x)))
+ if(el.hidden)continue
+ rows.push(p);m[Number(p.month.slice(-2))-1]++
+ for(const u of new Set(p.affiliations))if(u!=='独立研究者')a.set(u,(a.get(u)||0)+1)
+ }
+ const byC=[...rows].sort((x,y)=>y.citations-x.citations||y.id.localeCompare(x.id))
+ for(const p of sort.value==='cit'?byC:rows)$('list').append($('p-'+p.id))
+ $('n').textContent=rows.length;$('a').textContent=a.size;$('c').textContent=rows.reduce((s,p)=>s+p.citations,0);$('z').textContent=rows.filter(p=>p.citations).length;$('num').value=rows.length+' / '+P.length;$('empty').hidden=!!rows.length
+ $('bars').replaceChildren();m.forEach((n,j)=>{
+ const key='2026-'+String(j+1).padStart(2,'0'),b=button('bars',key+' · '+n+' 篇',()=>toggle(month,key))
+ b.disabled=!n;b.setAttribute('aria-pressed',month.value===key);b.innerHTML='<b>'+n+'</b><i style="height:'+n/Math.max(1,...m)*67+'%"></i><span>'+(j+1)+'</span>'})
+ rank('units',[...a].sort((x,y)=>y[1]-x[1]||x[0].localeCompare(y[0])))
+ rank('top',byC.filter(p=>p.citations).map(p=>[p.title,p.citations,p.id]))
+}
+function reset(){q.value=org.value=topic.value=month.value='';sort.value='new';render()}
+for(const f of [q,org,month,topic,sort])f.oninput=render
+$('clear').onclick=reset
+document.addEventListener('click',ev=>{const link=ev.target.closest('a[href^="#p-"]');if(link&&$(link.hash.slice(1)).hidden)reset()})
+render();$('dashboard').hidden=false
+</script></body></html>

@@ -16,24 +16,61 @@ table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;marg
 @media(max-width:680px){nav{gap:12px;font-size:13px}header{padding:24px 0 12px}header .line{gap:8px;flex-direction:column}header b{font-size:16px}.grid,.summary{gap:10px}.grid{grid-template-columns:1fr}.summary{grid-template-columns:1fr 1fr}.summary div:nth-child(3){border:none;padding:0}.summary b{font-size:26px}input,#org{max-width:100%;flex-basis:100%}select{flex:1;padding:8px 4px}article{grid-template-columns:1fr 48px;gap:8px}article h3{font-size:16px}.units,small{font-size:13px}.count{font-size:21px}table,tbody,tr,td{display:block;width:100%}thead{display:none}tr{padding:10px 0;border-top:2px solid #1f5767}td{padding:5px 0;border:0}td:first-child{font-size:18px}td[data-label]:before{content:attr(data-label);display:block;font-weight:bold;color:#006c63}}
 .wechat{white-space:nowrap;color:#087167;font-weight:600;font-variant-numeric:tabular-nums;user-select:all;border-left:1px solid #cfdbde;padding-left:18px}
 @media(max-width:680px){nav{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 0;padding:14px 0}nav a:first-child{grid-column:1/3}.wechat{grid-area:1/3/2/5;justify-self:end;padding:0;border:0}nav a:last-of-type{text-align:right}nav a:nth-child(2){grid-column:1}nav a:nth-child(3),nav a:nth-child(4){text-align:center}}
+
+.labgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.labgrid .panel{grid-column:auto;display:flex;flex-direction:column;padding:17px}
+.labgrid .rank{margin:7px 0;max-height:264px;overflow:auto;scrollbar-width:thin;scrollbar-color:#b9ced4 transparent}
+.labgrid .rank button{grid-template-columns:minmax(0,1.75fr) 1fr 25px;min-height:33px;height:auto;padding:5px 2px;text-align:left;font-size:13px}
+.labgrid .rank span{white-space:normal;overflow-wrap:anywhere}
+.labgrid .rank i{background:#178379}
+#models i{background:#4476aa}
+#teams i{background:#8967ad}
+.labgrid select{width:100%;text-overflow:ellipsis;flex:none}
+.labgrid h3{margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:4px}
+.labgrid h3 button,#labclear{font-size:12px;padding:4px 8px;color:#135f88}
+.labgrid small{font-size:12px;margin-top:auto;float:none}
+#settingSummary{margin:4px 0 12px;border-top:1px solid #dae3e8;padding-top:10px;font-size:13px}
+.record{max-width:880px;margin:5px 0 0}.record summary{font-size:13px;color:#145875}.record strong{color:#087167}
+.record dl{display:grid;grid-template-columns:6em 1fr;gap:8px;padding:13px;background:#edf5f5;font-size:14px;margin:6px 0}
+.record dt{font-weight:600}.record dd{margin:0}
+article:has(details[open]){align-items:start}
+@media(max-width:950px){.labgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.labgrid .panel:last-child{grid-column:1/-1}}
+@media(max-width:680px){.labgrid{grid-template-columns:1fr}.record dl{display:block}.record dd{margin:0 0 8px}.record{margin-right:-50px}.count{align-self:start}.labgrid .rank{max-height:202px}}
 </style></head><body>
 <nav><a href="/">Shuning Zhang</a><a href="#overview">看板</a><a href="#papers">论文</a><a href="#benchmarks">实验</a><a href="#data">数据</a><span class="wechat">微信 18540131367</span></nav>
 <header id="overview"><div class="line"><h1>Agent <span>Swarm</span></h1><b>智能体集群研究看板</b></div>
-<p>@@n@@ 篇专题论文　·　@@b@@ 组实验对照　·　引用快照 @@date@@</p>
+<p>@@n@@ 篇专题论文　·　<a href="#methods">数据集、模型与组队统计 ↓</a>　·　@@b@@ 组实验对照　·　引用快照 @@date@@</p>
 <details><summary>收录范围与统计口径</summary><p>聚焦语言模型智能体如何并行探索、动态分工、交换信息及形成群体行为。收录直接研究这些机制的论文，排除普通多智能体应用、物理机器人集群和仅含部分相关内容的综合模型报告。按 arXiv 编号去重，月份取自编号。样本来自 2026 年 arXiv 目录与题名检索，不能代表全领域发文量。</p>
 <p>引文来自 OpenAlex 的 cited_by_count，按 arXiv DOI 查询并核对标题，可能合并正式发表版本。点击每篇的被引数字可查看最新记录。0 表示快照中尚无记录。新论文积累引用的时间较短。署名单位依据论文及 OpenAlex 元数据整理，部分院系合并到学校。同一篇在每家单位各计一次，独立研究者不计入单位数。单位统计表示署名关系，不代表项目资助或背书。</p></details></header>
 <section id="dashboard" hidden>
-<div class="controls"><input id="q" type="search" placeholder="题名、作者、单位、arXiv 编号" aria-label="搜索论文"><select id="topic" aria-label="研究方向"><option value="">全部方向</option>@@topics@@</select><select id="month" aria-label="月份"><option value="">全部月份</option>@@months@@</select><select id="org" aria-label="署名单位"><option value="">全部单位</option>@@orgs@@</select><button id="clear">重置</button></div>
+<div class="controls"><input id="q" type="search" placeholder="搜索论文、单位、模型或数据集" aria-label="搜索论文"><select id="topic" aria-label="研究方向"><option value="">全部方向</option>@@topics@@</select><select id="month" aria-label="月份"><option value="">全部月份</option>@@months@@</select><select id="org" aria-label="署名单位"><option value="">全部单位</option>@@orgs@@</select><button id="clear">重置</button></div>
 <div class="summary"><div><small>收录论文</small><b id="n"></b></div><div><small>署名单位</small><b id="a"></b></div><div><small>累计被引</small><b id="c"></b></div><div><small>已有引用的论文</small><b id="z"></b></div></div>
 <div class="grid"><div class="panel"><h3>按月收录 <small>2026 · 篇</small></h3><div class="bars" id="bars"></div></div><div class="panel"><h3>参与单位 <small>前五 · 篇</small></h3><div class="rank" id="units"></div></div><div class="panel"><h3>高被引论文 <small>前五 · 次</small></h3><div class="rank" id="top"></div></div></div>
 <p>点击月份或单位筛选论文，再点一次取消。点击高被引论文跳到条目。同值按名称或编号排序。</p>
+<div class="heading line" id="methods"><h2>实验设计　<output id="coverage"></output></h2><button id="labclear">清除实验筛选</button></div>
+<p>按论文计数，每篇在同一项下只算一次。点击横条筛选，再点一次取消。下拉框可查完整列表。</p>
+<div class="grid labgrid">
+<div class="panel"><h3>数据集与任务 <small id="dsinfo"></small></h3>
+<select id="ds" aria-label="数据集与任务"><option value="">全部数据与任务</option>@@dataset_options@@</select><div class="rank" id="datasets"></div><small>含公开基准、自建任务和实验环境。套件与其子任务可分别出现，篇数不可相加。</small></div>
+<div class="panel"><h3>评测模型 <button id="mode">切换到具体版本</button></h3>
+<select id="family" aria-label="模型家族"><option value="">全部模型家族</option>@@family_options@@</select>
+<select id="ver" aria-label="具体模型" hidden><option value="">全部具体模型</option>@@model_options@@</select>
+<div class="rank" id="models"></div><small id="modelinfo"></small></div>
+<div class="panel"><h3>团队模型构成 <small>按基座 · 篇</small></h3>
+<select id="team" aria-label="团队模型构成"><option value="">全部团队设置</option><option value="hasH">含同构实验</option><option value="hasX">含异构实验</option>@@team_options@@</select>
+<div class="rank" id="teams"></div><div id="settingSummary" aria-live="polite"></div><small>同构 Homogeneous　·　异构 Heterogeneous<br>角色分工、提示和工具差异单独看。</small></div></div>
+<details><summary>如何判断同构与异构？哪些模型计入统计？</summary>
+<p>以同一协作组的基座为准。同构指同一基座和规模，允许提示、分工及角色微调不同。异构指同队使用不同基座或尺寸，也包括主控可调用不同模型的配置。两种都测指能在原文中定位到两类组队实验。对抗双方、分别跑的模型和单模型对照不算混编。分类基于已核实的实验，不能排除其他附加设置。</p>
+<p>若另有模型负责决策或代写队内消息，计入该组的成员。模型统计以论文实际评测的成员或主控为主，排除只用于打分、合成训练数据或外部榜单的模型。模型名合并拼写差异和部分推理档位，保留主要版本和尺寸。少数论文仅提取了能核实的代表配置。家族计数对同一篇中的多个版本去重。</p>
+<p>同时选择模型和数据集表示同一论文提到这两项实测内容，具体对应关系请看条目中的实验依据。团队比例分母仅包含能判定的论文。缺少证据归为待确认，综述、概念设计及无可比语言模型团队的工作归为不适用。</p></details>
+<p><a href="#papers">查看筛选结果 ↓</a>　<a href="papers.csv">下载完整明细 CSV</a></p>
 </section>
 <div class="line heading" id="papers"><h2>专题论文　<output id="num"></output></h2><select id="sort" aria-label="论文排序"><option value="new">最新收录月份优先</option><option value="cit">引用次数从高到低</option></select></div>
 <p id="empty" hidden>未找到符合条件的论文，请调整筛选或点击重置。</p><section id="list">@@papers@@</section>
 <div class="line heading" id="benchmarks"><h2>Agent Swarm 实验对照</h2><a href="#overview">返回看板 ↑</a></div>
 <p>固定展示 @@b@@ 组实验。SwarmBench 是专门的编排评测，其他行整理方法论文中的实验。比较时请区分相同人数、相同时间与相同费用。</p>
 <table><thead><tr><th>论文 / Study</th><th>环境 / Environment</th><th>数据 / Dataset</th><th>设置 / Settings</th><th>指标 / Metrics</th></tr></thead><tbody>@@experiments@@</tbody></table>
-<footer id="data"><h2>开放数据</h2><p>论文、单位和被引　<a href="papers.csv">CSV</a><a href="papers.json">JSON</a></p><p>实验对照　<a href="benchmarks.csv">CSV</a><a href="benchmarks.json">JSON</a></p></footer>
+<footer id="data"><h2>开放数据</h2><p>论文、单位、被引与实验设置　<a href="papers.csv">CSV</a><a href="papers.json">JSON</a></p><p>实验对照　<a href="benchmarks.csv">CSV</a><a href="benchmarks.json">JSON</a></p></footer>
 <script>
 const P=@@data@@, $=id=>document.getElementById(id),q=$('q'),org=$('org'),month=$('month'),topic=$('topic'),sort=$('sort')
 function button(root,label,fn){
@@ -48,15 +85,54 @@ function rank(root,rows){
  b.innerHTML='<span></span><em><i></i></em><b></b>';b.firstChild.textContent=name;b.lastChild.textContent=n;b.querySelector('i').style.width=100*n/rows[0][1]+'%'
  if(!id)b.setAttribute('aria-pressed',org.value===name)
  }}
+const teams=@@teams@@,ds=$('ds'),family=$('family'),ver=$('ver'),team=$('team')
+function tally(rows,key){
+ const counter=new Map()
+ for(const p of rows)for(const v of p[key])counter.set(v,(counter.get(v)||0)+1)
+ return [...counter].sort((x,y)=>y[1]-x[1]||x[0].localeCompare(y[0],'en'))
+}
+function draw(id,items,field,labels={}){
+ const root=$(id);root.replaceChildren()
+ if(!items.length){root.textContent='暂无已核实记录';return}
+ const max=Math.max(1,...items.map(x=>x[1]))
+ for(const [value,n] of items){
+  const label=labels[value]||value,b=button(id,label+' · '+n+' 篇',()=>toggle(field,value))
+  b.innerHTML='<span></span><em><i></i></em><b></b>'
+  b.firstChild.textContent=label;b.lastChild.textContent=n;b.querySelector('i').style.width=100*n/max+'%'
+  b.disabled=!n;b.setAttribute('aria-pressed',field.value===value)
+ }
+ root.scrollTop=0
+}
+function labs(rows){
+ const datasets=tally(rows,'datasets'),models=tally(rows,ver.hidden?'model_families':'models')
+ draw('datasets',datasets,ds);draw('models',models,ver.hidden?family:ver)
+ const counts=Object.keys(teams).map(k=>[k,rows.filter(p=>p.team_setting===k).length])
+ draw('teams',counts,team,teams)
+ const [h,x,b]=counts.map(pair=>pair[1]),n=h+x+b
+ $('settingSummary').textContent=n?'可判定的 '+n+' 篇中，'+(x+b)+' 篇包含异构配置（'+(100*(x+b)/n).toFixed(1)+'%），'+(h+b)+' 篇包含同构配置（'+(100*(h+b)/n).toFixed(1)+'%）。两组重叠 '+b+' 篇。':'当前筛选下无可判定的团队。'
+ $('coverage').value=rows.length+' 篇'
+ $('dsinfo').textContent=rows.filter(x=>x.datasets.length).length+' 篇 · '+datasets.length+' 项'
+ $('modelinfo').textContent=rows.filter(x=>x.models.length).length+' 篇有模型记录，共 '+models.length+(ver.hidden?' 个家族':' 个版本')+'。点击横条查看对应论文。'
+}
+function clearLabs(){ds.value=family.value=ver.value=team.value=''}
+$('labclear').onclick=()=>{clearLabs();render()}
+$('mode').onclick=()=>{ver.hidden=!ver.hidden;family.hidden=!ver.hidden;ver.value=family.value='';$('mode').textContent=ver.hidden?'切换到具体版本':'切换到模型家族';render()}
+function matchesTeam(value){
+ if(!team.value)return true
+ if(team.value==='hasH')return value==='homogeneous'||value==='both'
+ if(team.value==='hasX')return value==='heterogeneous'||value==='both'
+ return value===team.value
+}
 function render(){
  const words=q.value.toLowerCase().trim().split(/\s+/),a=new Map(),m=Array(12).fill(0),rows=[]
  for(const p of P){
  const el=$('p-'+p.id)
- el.hidden=!!((org.value&&!p.affiliations.includes(org.value))||(month.value&&p.month!==month.value)||(topic.value&&p.topic!==topic.value)||!words.every(x=>el.textContent.toLowerCase().includes(x)))
+ el.hidden=!!((ds.value&&!p.datasets.includes(ds.value))||!matchesTeam(p.team_setting)||(family.value&&!p.model_families.includes(family.value))||(ver.value&&!p.models.includes(ver.value))||(org.value&&!p.affiliations.includes(org.value))||(month.value&&p.month!==month.value)||(topic.value&&p.topic!==topic.value)||!words.every(x=>el.textContent.toLowerCase().includes(x)))
  if(el.hidden)continue
  rows.push(p);m[Number(p.month.slice(-2))-1]++
  for(const u of new Set(p.affiliations))if(u!=='独立研究者')a.set(u,(a.get(u)||0)+1)
  }
+ labs(rows)
  const byC=[...rows].sort((x,y)=>y.citations-x.citations||y.id.localeCompare(x.id))
  for(const p of sort.value==='cit'?byC:rows)$('list').append($('p-'+p.id))
  $('n').textContent=rows.length;$('a').textContent=a.size;$('c').textContent=rows.reduce((s,p)=>s+p.citations,0);$('z').textContent=rows.filter(p=>p.citations).length;$('num').value=rows.length+' / '+P.length;$('empty').hidden=!!rows.length
@@ -66,8 +142,8 @@ function render(){
  rank('units',[...a].sort((x,y)=>y[1]-x[1]||x[0].localeCompare(y[0])))
  rank('top',byC.filter(p=>p.citations).map(p=>[p.title,p.citations,p.id]))
 }
-function reset(){q.value=org.value=topic.value=month.value='';sort.value='new';render()}
-for(const f of [q,org,month,topic,sort])f.oninput=render
+function reset(){clearLabs();q.value=org.value=topic.value=month.value='';sort.value='new';render()}
+for(const f of [q,org,month,topic,sort,ds,family,ver,team])f.oninput=render
 $('clear').onclick=reset
 document.addEventListener('click',ev=>{const link=ev.target.closest('a[href^="#p-"]');if(link&&$(link.hash.slice(1)).hidden)reset()})
 render();$('dashboard').hidden=false

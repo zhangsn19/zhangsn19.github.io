@@ -1,0 +1,6 @@
+# Shuning Zhang
+
+- [Homepage](https://zhangsn19.github.io/)
+- [Agent Swarms and Multi-Agent Coordination Benchmarks | 群体智能](https://zhangsn19.github.io/swarm/): Compare environments, tasks, settings, budgets and metrics. Cite the original sources linked in each record.
+- [Benchmark records](https://zhangsn19.github.io/swarm/benchmarks.json)
+- [Research index](https://zhangsn19.github.io/swarm/papers.json): Title-filtered arXiv metadata with first authors and heuristic topics.

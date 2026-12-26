@@ -1,5 +1,6 @@
 # Shuning Zhang
 - [Homepage](https://zhangsn19.github.io/)
+- [RSI Benchmarks](https://zhangsn19.github.io/rsi/) — Recursive self-improvement evaluation methods and findings.
 - [Agent Swarm research dashboard](https://zhangsn19.github.io/swarm/): LLM agent swarm orchestration, communication, search and collective behavior.
 - [Papers](https://zhangsn19.github.io/swarm/papers.json): Per-paper datasets, evaluated models, model families, team_setting (homogeneous, heterogeneous, both, unknown, not_applicable), experiment notes, source locators, first author, affiliations and dated OpenAlex cited_by_count with source links.
 - [Experiments](https://zhangsn19.github.io/swarm/benchmarks.json): Environments, datasets, settings and metrics from selected swarm studies.
